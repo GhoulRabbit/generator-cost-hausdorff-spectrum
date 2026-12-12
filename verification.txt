@@ -1,0 +1,6 @@
+Exact series contact checks: 4096
+Truncated module rank checks: 81
+Transition length checks: 15444
+Integer maxima for r = 1,...,200: passed
+Small-dimension parameter checks: 7992
+All finite checks passed.
