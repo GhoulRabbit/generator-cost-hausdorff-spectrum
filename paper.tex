@@ -26,18 +26,24 @@
 \newcommand{\Sf}{\mathcal S}
 \newcommand{\vr}{\nu}
 \hypersetup{pdftitle={The generator cost of a full Hausdorff spectrum},pdfauthor={Zirun Nie}}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Cost}{\operatorname{cost}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\bQ}{\mathbb Q}
+\newcommand{\bZ}{\mathbb Z}
+\newcommand{\GL}{\mathcal G}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries The generator cost of a full Hausdorff spectrum\par}
 \vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 1.0
+13 December 2026 \quad Version 2.0
 \end{center}
 \noindent\textbf{Abstract.}
-For every prime $p$ we construct an index-$p$ normal filtration on a three-generated metabelian pro-$p$ group such that every number in $[0,1]$ is the Hausdorff dimension of a finitely generated closed subgroup, but no fixed generator bound suffices. This answers Question~3 of Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri. With at most $b\ge6p-2$ generators the spectrum is exactly
-\[
- \left[0,1-\frac{b-3}{4(b-3)^2+1}\right]\cup\{1\}.
-\]
-The strong dimensions and the packing dimensions of finitely generated subgroups are precisely the rationals in $[0,1]$ with $p$-power denominator. Varying the filtration on the same group makes exhaustion of the interval arbitrarily slow or arbitrarily fast. The construction uses evaluations of a two-variable power series ring along pairs of curves whose order of contact records a binary expansion.
+For every prime $p$ we construct a two-generated pro-$p$ group with a normal filtration of successive index $p$ in which every finitely generated closed subgroup has strong Hausdorff dimension. These dimensions fill $[0,1]$, yet every fixed generator bound leaves an open gap immediately below one. The cost of realizing $x<1$ grows as $\log(1/(1-x))$ near one. This answers Question~3 of Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri even under convergence of all the relevant index ratios. The construction records finite jets with weights determined by binary words. A rank formula for coupled projections allows us to pass to two generators. We also give a metabelian example on three generators and, for a different filtration, an exact formula for the spectrum at each sufficiently large generator bound.
 
 \section{The cost of approaching dimension one}
 
@@ -56,6 +62,29 @@ Take a filtration $\Fa=(G_i)_{i\ge0}$ of open normal subgroups starting with $G$
  \hd H=\liminf_i D_i(H).
 \]
 The latter equality is the dimension formula of Barnea and Shalev \cite[Theorem 2.4]{bs}. We call the dimension \emph{strong} if the ratios converge. Denote by $\Sf_b$ the set of Hausdorff dimensions for subgroups with at most $b$ topological generators, and put $\Sf_{\rm fg}=\bigcup_{b\ge1}\Sf_b$. All generated subgroups and modules below are closed.
+
+Write $\Cost(x)$ for the least number of generators of a closed subgroup of dimension $x$. Take $\Cost(x)=\infty$ if no such subgroup exists. The following is our main result.
+
+\begin{theorem}\label{th:strong}
+For every prime $p$ there is a two-generated virtually metabelian pro-$p$ group $\Delta$ with a computable normal filtration of successive index $p$ such that
+\begin{enumerate}
+\item every finitely generated closed subgroup has strong Hausdorff dimension,
+\item $\Sf_{\rm fg}=[0,1]$, and for every $b$ some interval $(1-\delta_b,1)$ is disjoint from $\Sf_b$,
+\item for $x<1$ tending to one,
+\[
+ \Cost(x)\asymp_p \log\frac1{1-x}.
+\]
+The cost is bounded on each $[0,1-\varepsilon]$ with $0<\varepsilon<1$.
+\end{enumerate}
+One may instead take a three-generated metabelian pro-$p$ group. In both cases the assertions hold unchanged for packing dimension. The two-generator conclusion also holds on a free pro-$p$ group of rank two, without the assertion of virtual metabelianity.
+\end{theorem}
+
+A procyclic pro-$p$ group has only countably many closed subgroups, so two generators are optimal. For a quantitative formulation put $g_b=1-\sup(\Sf_b\cap[0,1))$. The two cost bounds give constants $C_p>c_p>0$ such that $e^{-C_p b}\le g_b\le e^{-c_p b}$ for large $b$. Thus the obstruction survives in an exponentially short interval even though two generators give dimension one in $\Delta$.
+
+\paragraph{Two ways to make a real number.}
+Suppose that at the end of each stage a subgroup occupies almost the whole quotient. A temporary loss during the stage still lowers its Hausdorff dimension. The first construction uses this freedom to give an exact answer at each large generator bound. In that example every irrational value requires oscillation. For Theorem~\ref{th:strong} we have to keep a loss of the right size at \emph{all} large scales. We replace one transient event by a fixed distribution of finite tests. The test at a word $v$ reads a Taylor polynomial to order $|v|$, and the weights of the failed tests encode a real number. The key point is that any failure of full rank already occurs at a word whose length is bounded by the number of available columns.
+
+Sections~\ref{sec:pairs}--\ref{sec:exact} treat the first construction. The proof of Theorem~\ref{th:strong} starts in Section~\ref{sec:jets} and uses from the first construction only the elementary facts on evaluation, refinement and generators. In particular the following two results refer to the two-variable group $G$ defined above.
 
 \begin{theorem}\label{th:main}
 There is a computable normal filtration of $G$ with every successive index equal to $p$ such that $\Sf_{\rm fg}=[0,1]$ and $\Sf_b\ne[0,1]$ for every finite $b$. For $b\ge6p-2$,
@@ -89,7 +118,7 @@ For every choice in \eqref{eq:a} there is an index-$p$ normal filtration of the 
 For each $b\ge2$ both the strong dimensions and the packing dimensions attainable with at most $b$ generators form exactly $\Pb_b$. If $a_k$ are uniformly computable rationals the filtration can be made computable.
 \end{theorem}
 
-Here and below computability of the filtration means an algorithm for the finite quotients and quotient maps, with the images of the three specified generators. We use a tailored filtration. De las Heras and Thillaisundaram \cite[Theorem 1.1]{dt} compute finitely generated spectra for a different family with five standard series. The role of the filtration here is to separate two scales of generation inside a single module.
+Computability of a filtration means an algorithm for the finite quotients and quotient maps, with the images of the specified generators. We use a tailored filtration. De las Heras and Thillaisundaram \cite[Theorem 1.1]{dt} compute finitely generated spectra for a different family with five standard series and an auxiliary filtration. The role of the filtration here is to separate two scales of generation inside a single module.
 
 \paragraph{Why two variables and two consecutive stages matter.}
 With one direction of translation, $s$ module generators can fill at most $s$ coordinates of the same length independently. With two independent directions one can distinguish the coordinates by interpolation. We force the first restriction by observing several curves $Y=h(X)$ at once. To realize a continuum of dimensions even for a fixed generator bound, we arrange other pairs of curves on which a single series takes almost equal values for a prescribed sequence of tests. The exact denominator $1+a_k$ in the answer comes from the instant when one old coordinate and $k$ new coordinates have the same length. Inspecting just the end of each stage would miss it.
@@ -344,7 +373,7 @@ Fix $\varepsilon>0$. In the two most recent stages one is single and the other i
 \item For a multiple stage and a single stage take the $s$ largest lengths before rounding, or all if there are fewer. By Lemma~\ref{lem:largest} the loss is at most $\gamma_{s-2}$ times the total before rounding. This applies in either chronological order.
 \item For a pair labelled $\lambda$ take the single coordinate and the first of the pair. Also take the other one if $\theta_\lambda>\theta+\varepsilon$. The loss is at most $(\theta+\varepsilon)$ times the total before rounding.
 \end{itemize}
-Rounding costs $O(\log m)$ digits. Across the two stages all orders $\nu h_i$ are distinct, and the orders within a multiple stage are distinct too. For different orders $\nu(z_i-z_j)=2\min(\nu h_i,\nu h_j)$, since $W_\mu$ begins with $Y^2$. If both coordinates of a pair are retained, Lemma~\ref{lem:contact} bounds the contact by $O_\varepsilon(J)$, using the current $J$ also as an upper bound for the preceding one. Thus the total interpolation loss in Lemma~\ref{lem:interpolate} is $o(V)$, uniformly in the current scale. With Lemma~\ref{lem:volume} this gives
+Rounding costs $O(\log m)$ digits. Orders $\nu h_i$ from different stages are distinct. Within a multiple stage they are distinct as well. For different orders $\nu(z_i-z_j)=2\min(\nu h_i,\nu h_j)$, since $W_\mu$ begins with $Y^2$. If both coordinates of a pair are retained, Lemma~\ref{lem:contact} bounds the contact by $O_\varepsilon(J)$, using the current $J$ also as an upper bound for the preceding one. Thus the total interpolation loss in Lemma~\ref{lem:interpolate} is $o(V)$, uniformly in the current scale. With Lemma~\ref{lem:volume} this gives
 \[
  \hd H_\mu\ge\alpha(1-\theta-\varepsilon).
 \]
@@ -366,7 +395,7 @@ For $0<x<1/2$ choose the least power $q$ of $p$ with $2qx\ge2$, and set $h=\lflo
 Take $s=3$ and $\theta=1-qx/h$. The bound $\gamma_1\le1/4$ ensures \eqref{eq:range}. The construction uses at most $1+3(2p-1)=6p-2$ generators. Together with the preceding results this proves all assertions.
 \end{proof}
 
-\section{Exact costs and the rate of exhaustion}
+\section{Exact costs and the rate of exhaustion}\label{sec:exact}
 
 \begin{proof}[Proof of Theorem~\ref{th:main}]
 Take $a_k=1/k^2$. For integers $r\ge1$ and $k\ge2$ one has
@@ -402,16 +431,401 @@ Specify $\tau_k=a_k/(1+a_k)$, so any $0<\tau_k\le1/(4k)$ with $k\tau_k\to0$ sati
 The term $k=2r$ gives $\gamma_r\ge\eta_{r+3}$ eventually. For the second take $\tau_k=\min\{1/(4k),\,\eta_{k+2}/k\}$. Every nonzero term in the maximum has $k\ge r+1$, hence $(k-r)\tau_k\le\eta_{r+3}$.
 \end{proof}
 
-The construction makes the distinction between a full spectrum and a full strong spectrum explicit. Every irrational dimension here is obtained through nonconvergence. It would be interesting to decide whether a full finitely generated \emph{strong} spectrum can coexist with a gap for every generator bound in a finitely generated pro-$p$ group.
+\section{A fixed distribution of jets}\label{sec:jets}
+
+The example in Sections~\ref{sec:pairs}--\ref{sec:exact} needs oscillation to produce an irrational dimension. We now give a construction in which every finitely generated subgroup has a limit. We will work in finite direct powers of a single group. Here is why a direct power requires care. In a product of two identical filtered groups the diagonal projects onto each factor, yet has only half the ambient dimension. Even the graph of a homomorphism can give unequal precision in its two projections. We need a formula that knows both which directions are shared and how far each direction is observed.
+
+\subsection{The group and its tests}
+
+Let $R_3=\Fp[[X,Y,U]]$, $B=\Zp^3$ and
+\[
+ \GL=(R_3\oplus R_3)\rtimes B.
+\]
+An element $(x,y,c)$ of $B$ multiplies both entries by $(1+X)^x(1+Y)^y(1+U)^c$. We call an element of the additive module a lamp. Write $e_1,e_2$ for its standard basis over $R_3$. Together with the three translations they generate $\GL$ topologically. A constant-term quotient shows that five generators are necessary. Fix an integer $k\ge1$ and use the same filtration in all $k$ factors of $\GL^k$.
+
+Let $v=v_1\ldots v_n$ run through the finite binary words, including the empty word. Write
+\[
+ m_v=n+1,\qquad F_v(u)=\sum_{i=1}^n v_i u^i,\qquad
+ w_v=\begin{cases}1& n=0,\\ (1+v_n)4^{-n}& n>0.\end{cases}
+\]
+The weight at level $n\ge1$ is $\tfrac32\,2^{-n}$. Hence
+\begin{equation}\label{eq:mass}
+ \sum_v w_v=\frac52,\qquad A_*:=\sum_v m_v w_v=\frac{11}2.
+\end{equation}
+A test with word $v$, exponent $q$ a power of $p$, and length $l$ is the linear map
+\begin{equation}\label{eq:jet}
+ (f,g)\longmapsto f(t,t^q,u)+F_v(u)g(t,t^q,u)
+ \pmod{t^l,u^{m_v}}.
+\end{equation}
+Its kernel is invariant under $B$. For example, the lamp $(-F_\mu(U),1)$ associated with an infinite binary word $\mu$ vanishes in this test exactly when $v$ is a prefix of $\mu$, provided $l>0$. Later we will be free to ignore any prescribed initial segment of the word.
+
+\subsection{The filtration}
+
+At stage $j=3,4,\ldots$ take $j$ copies of every word with $|v|\le j$. Number the tests $r=1,\ldots,j(2^{j+1}-1)$ by length, then lexicographically, then by copy. Put
+\[
+ z_{j,r}=4^j+jr,\qquad q_{j,r}=p^{z_{j,r}},\qquad N_j=p^{16^j}.
+\]
+At integer scale $y$ from $0$ to $N_j$ use length $\lfloor w_v y\rfloor$ in test $r$. Retain all previous tests at their terminal lengths. In each factor also record both lamps modulo $(X,Y,U)^j$ and the translation modulo $p^{16^j}B$. These extra observations ensure separation. If $I$ denotes the common lamp kernel, the group used at this cut in one factor is $I\rtimes p^{16^j}B$. The indicated translations act trivially on all recorded lamps, by the characteristic-$p$ power identity. The cuts therefore give descending open normal subgroups. Their intersection is trivial.
+
+Write $V=N_{j-1}$ for $j>3$ and use the scale
+\[
+ B_j=(j-1)V+jy.
+\]
+Only the previous and current stages will matter. Indeed all older tests together have total length at most $kA_*\sum_{a<j-1}aN_a=o(V)$. The separate observations cost $O_k(j^3+16^j)=o(V)$. The same holds for the total rounding error on the two relevant stages, bounded by $O_k(j^2 2^j)$. Throughout the proof an estimate in $j$ is uniform over $0\le y\le N_j$.
+
+Two features of the scales will be used repeatedly. For $j$ large the exponents $z_{j,r}$ lie between $4^j$ and $2\cdot4^j$, and the minimum separation of distinct exponents in the two relevant stages tends to infinity. Furthermore, for fixed $C$,
+\begin{equation}\label{eq:wide}
+ p^{C4^j}=o(V).
+\end{equation}
+The scale separation in \eqref{eq:wide} absorbs the interpolation costs while the new stage is still short.
+
+\begin{lemma}\label{lem:jointvolume}
+The ambient quotient in $\GL^k$ has length $kA_* B_j+o(B_j)$. The same estimate holds for the image of the lamps in the two relevant stages alone.
+\end{lemma}
+\begin{proof}
+The sum of all available lengths, counting $m_v$ layers in each test, is the asserted expression by \eqref{eq:mass}. For the reverse bound use the first lamp only. To isolate test $i$ multiply it by $\prod_{a\ne i}(Y-X^{q_a})$ over the two stages. At test $i$ this loses at most $\sum_{a\ne i}\min(q_a,q_i)$ digits per layer, and arbitrary series in $X,U$ supply the remaining digits. The sum of losses in the $k$ factors is $p^{O_k(4^j)}=o(V)$. Forgetting the older tests costs nothing in this lower bound.
+\end{proof}
+
+An increment in $y$ costs $O_k(j^2 2^j)$ digits. Stage changes cost $O_k(j^3+16^j)$. Both are negligible by Lemma~\ref{lem:jointvolume}. The refinement argument of Section~\ref{sec:filter} therefore applies here and after restriction to a subgroup of positive strong dimension. For finite calculations it suffices to truncate the lamp series by total degree $N_j+j+2$, since a monomial surviving \eqref{eq:jet} has total degree below $l+m_v$. We will refine only after all required symmetries have been imposed.
+
+\subsection{Discarding dependent directions}
+
+Let $H\le\GL^k$ be a closed subgroup on at most $b$ generators. Let $L\le B^k$ be its translation projection, of rank $e$, and $K$ its lamp kernel. The argument of Lemma~\ref{lem:kernel}, using all pairwise commutators of the $e$ chosen lifts, gives a list of at most
+\[
+ b-e+\binom e2\le b+5k^2
+\]
+module generators of $K$ under $L$. We may pad the list by zeros to any larger bound $s$. The lengths of the images of $H$ and $K$ differ by at most $e(16^j+1)$. For each site $i$ write $x_i,y_i,c_i:L\to\Zp$ for its three coordinate forms. A site is \emph{active} if $x_i,y_i$ are linearly independent over $\bQ_p$.
+
+\begin{lemma}\label{lem:inactive}
+All inactive sites together contribute $o(B_j)$ to the image length.
+\end{lemma}
+\begin{proof}
+First keep only the tests of height $m_v\le M$ in the two relevant stages, for fixed $M$. At one inactive site the kernel of $(x_i,y_i)$ acts through a cyclic group of order at most a fixed power $P$ of $p$ with $P\ge M$. The image of $(x_i,y_i)$ is generated by at most one element. For a lift of this generator the action minus the identity lies in $(t,u)$ in every test. Its power $\max(V,y)+M$ vanishes on all these tests simultaneously. Thus even the joint image at that site has length at most
+\[
+ sP\big(\max(V,y)+M\big)=o(B_j).
+\]
+Here the growing number of copies is essential. The higher tests together cost at most $kB_j\sum_{m_v>M}m_v w_v$. Let $M$ tend to infinity.
+\end{proof}
+
+\section{When two tests share a translation direction}\label{sec:blocks}
+
+Partition the active sites into classes by putting $i$ and $a$ together if
+\[
+ (x_i,y_i)=\alpha(x_a,y_a)\quad\text{for some }\alpha\in\bQ_p^\times.
+\]
+A block consists of one class at one test. In a test of exponent $q=p^z$ the part of a translation that survives on putting $u=0$ is $(1+t)^{D_i(q)}$, where
+\[
+ D_i(q)=x_i+q y_i .
+\]
+This identity uses $1+t^q=(1+t)^q$. At two sites in the same block these forms are proportional, so a translation killing one direction kills both. The next lemma shows that all other coincidences disappear at large scales.
+
+\begin{lemma}\label{lem:decouple}
+Fix a height bound $M$. In the two relevant stages, the length of the joint image of $K$ in all active blocks of height at most $M$ differs from the sum of the separate image lengths by $o(V)$.
+\end{lemma}
+\begin{proof}
+Use a basis of $L$. For sites in different blocks we claim that $D_i(q)\wedge D_a(q')$ has a nonzero minor of $p$-adic valuation at most $2z_{\max}+O_H(1)$, with $z_{\max}$ the largest exponent $z$ of the two stages.
+
+If $q\ne q'$, the four terms of the exterior product have factors $1,q,q',qq'$. At least one coefficient is nonzero, since $x_a$ cannot be proportional to both $x_i$ and $y_i$. Choose a minor with such a coefficient. The valuations of its nonzero terms become pairwise distinct, by the separation of the exponents. The term of lowest valuation survives. For $q=q'$ the three coefficients are
+\[
+ x_i\wedge x_a,\qquad y_i\wedge x_a+x_i\wedge y_a,\qquad y_i\wedge y_a.
+\]
+If all vanish, the first and last give $x_a=\lambda x_i$ and $y_a=\mu y_i$, and the middle one forces $\lambda=\mu$. The blocks would coincide. The same lowest-term argument now applies to the three powers $1,q,q^2$.
+
+For a target block and another block, take representatives $i,a$ respectively. If the chosen minor uses basis vectors $b_1,b_2$, then
+\[
+ \eta=D_a(q')(b_2)b_1-D_a(q')(b_1)b_2
+\]
+kills the second form and gives the minor on the first. Multiply $\eta$ by a fixed power of $p$ at least $M$. Denote the multiple again by $\eta$. Every factor $(1+u)^{c_h(\eta)}$ is now one. Subtract the identity operator. This annihilates the other block. At every site of the target block the operator is multiplication by a series of order at most $p^{2z_{\max}+O_{H,M}(1)}$ in $t$, since for $a\in\Zp\setminus\{0\}$
+\[
+ \nu_t((1+t)^a-1)=p^{\nu_p(a)}.
+\]
+The constant allows for the finitely many ratios inside a class.
+
+Take the product of these operators over the other blocks. Its image is supported on the target block. Multiplication by a series of order $l'$ has kernel of length at most $m_v l'$ at a site, even when $l'$ exceeds the recorded length. Thus the sum of losses in isolating all blocks is $p^{O_{H,M}(4^j)}=o(V)$ by \eqref{eq:wide}. The opposite inequality follows by projection.
+\end{proof}
+
+\subsection{One parameter with several precisions}
+
+Fix a class $C$ and a word $v$ of height $m=m_v$. Choose a representative with forms $x,y$ such that
+\[
+ (x_i,y_i)=\alpha_i(x,y),\qquad
+ 0\ne\alpha_i\in\Zp,\qquad e_i=p^{\nu_p(\alpha_i)},\qquad
+ e_*=\max_{i\in C}e_i .
+\]
+This is possible by taking the smallest valuation among the ratios to any initial representative. Let $d$ be the power of $p$ with $x(L)=d\Zp$, and set $d_i=d e_i$.
+
+Here is a small example of the precision issue. If two copies of one series $a$ are read as $a(t)$ and $a(t^p)$ to length $l$, they supply only $l$ digits. The first $\lceil l/p\rceil$ digits of the source occur in both readings. If they are independent series, they supply $l+\lceil l/p\rceil$ digits. In a general module the number of independent series may change as soon as one of the readings ends. This is why the formula below uses ranks of projections.
+
+Use common variables $X,T$ and, at site $i$, an extra variable $X_i$. Embed the common ring $\Fp[[X,T]]$ in $\Fp[[X_i,T]]$ by
+\[
+ X=(1+X_i)^{\alpha_i}-1.
+\]
+This is a free extension of rank $e_i$ with basis $1,X_i,\ldots,X_i^{e_i-1}$, since $X$ is an invertible change of the variable $X_i^{e_i}$. In a lamp at $i$ substitute
+\begin{equation}\label{eq:replace}
+ X_i,\qquad Y_i=(1+T)^{e_*/\alpha_i}-1,\qquad U=u
+\end{equation}
+for its three variables, then combine its entries as $f_i+F_v(u)g_i$ modulo $u^m$. All exponents in \eqref{eq:replace} are integral in $\Zp$. When $q$ is large, the specialization
+\begin{equation}\label{eq:getback}
+ T=X^{q/e_*}
+\end{equation}
+gives $Y_i=X_i^q$. Indeed $q/e_*$ is a power of $p$, and $(1+X)^{q/\alpha_i}=(1+X_i)^q$. The use of the \emph{largest} $e_i$ in the second variable lets us make this substitution without adjoining roots after specialization.
+
+Put $\KK^{(i)}=\Frac\Fp[[X_i,T]]$ for each site and $\KK_a=\Frac\Fp[[X^a,T]]$ for each power $a$ of $p$. Work in the finite product
+\[
+ V_C=\prod_{i\in C}\KK^{(i)}[u]/(u^m).
+\]
+The $s$ lamp columns give vectors $f_1^*,\ldots,f_s^*\in V_C$. The diagonal translation multipliers are
+\begin{equation}\label{eq:translates}
+ (1+X)^{x(\ell)}(1+T)^{e_* y(\ell)}\beta_\ell,\qquad
+ \beta_\ell=\big((1+u)^{c_i(\ell)}\big)_{i\in C},\quad \ell\in L .
+\end{equation}
+
+\begin{lemma}\label{lem:field}
+Choose $\lambda\in L$ with $x(\lambda)=d$. For a sufficiently large power $Q$ of $p$ the algebra
+\[
+ E=\KK_Q[\xi],\qquad \xi=(1+X^d)\beta_\lambda-1
+\]
+is a field. Reduction at $u=0$ identifies it with the diagonal field $\KK_d$. It is independent of further enlargements of $Q$. The $\KK_Q$-linear span $W$ of all translates of the $s$ columns is exactly
+\[
+ W=\Span_E\{\beta_\eta f_a^*:x(\eta)=0,\ 1\le a\le s\}.
+\]
+In particular $\dim_E V_C=m\sum_{i\in C}d_i$.
+\end{lemma}
+\begin{proof}
+Take $Q/d\ge m$. Then $\xi^{Q/d}=X^Q$. The image of $E$ at $u=0$ contains $X^d$ and is $\KK_d$ of degree $Q/d$ over $\KK_Q$, by splitting the $X$-exponents into residues. The equation for $\xi$ bounds the dimension from above by the same integer, proving the field assertion. When $Q'$ is a larger power, $\KK_{Q'}[\xi]$ contains $X^Q$, hence contains $\KK_Q$ by the same residue decomposition. The fields agree.
+
+The $\KK_Q$-span of the translates is stable under $\xi$, by \eqref{eq:translates}, and contains the displayed columns. Conversely write $\ell=b\lambda+\eta$ with $b\in\Zp$ and $x(\eta)=0$. Write $b=r+(Q/d)b'$ with $0\le r<Q/d$. The factor $(1+\xi)^b$ is $(1+\xi)^r(1+X^Q)^{b'}\in E$. The remaining power of $1+T$ is a scalar in $\KK_Q$. This proves the span formula. Finally the $i$th factor has dimension $mQ e_i$ over $\KK_Q$. Divide by $Q/d$.
+\end{proof}
+
+For $S\subseteq C$ let $R_v(S)$ be the $E$-dimension of the projection of $W$ to $S$. This includes the dependence on $H$ and $C$ in the notation. The definitions commute with projection to a nonempty set of sites and with replacing $v$ by a prefix, using one common $Q$. In each case the field embeds under the projection, as can be seen at $u=0$. The columns and translates reduce to the corresponding shorter ones.
+
+\section{A rank formula and a short witness for every deficit}\label{sec:ranks}
+
+\begin{lemma}[Unequal truncations]\label{lem:flag}
+Let $\mathcal O=\Fp[[\pi]]$ and let $M$ be a submodule of a finite product of free $\mathcal O$-modules of finite rank. Group the output coordinates by decreasing required precisions $n_1\ge\cdots\ge n_a\ge n_{a+1}=0$. Let $l_j(n)$ denote the length of the projection on the first $j$ groups, all read modulo $\pi^n$. If
+\[
+ r_j n-D\le l_j(n)\le r_j n \quad(n\ge0)
+\]
+then the length $l$ with the required precisions satisfies
+\[
+ \left|l-\sum_{j=1}^a(n_j-n_{j+1})r_j\right|\le aD .
+\]
+\end{lemma}
+\begin{proof}
+Process the groups in reverse order. At step $j$, extend the precision in groups $1,\ldots,j$ from $n_{j+1}$ to $n_j$. All other readings are fixed. The gain is at most $l_j(n_j)-l_j(n_{j+1})$, since the new information lies in the kernel of this truncation on the projected image. It is at least $l_j(n_j-n_{j+1})$, since $\pi^{n_{j+1}}M$ vanishes on all previously fixed readings and realizes this many new digits. These bounds differ from $(n_j-n_{j+1})r_j$ by at most $D$ in the indicated directions. Summing proves the claim.
+\end{proof}
+
+List the distinct $e_i$ in $C$ as $a_1<\cdots<a_t$, put $1/a_{t+1}=0$ and set $S_j=\{i\in C:e_i\le a_j\}$. Define
+\begin{equation}\label{eq:block}
+ \rho_v(C)=\frac1d\sum_{j=1}^t
+ \left(\frac1{a_j}-\frac1{a_{j+1}}\right)R_v(S_j).
+\end{equation}
+If all ranks are full, the contribution of a site $i$ is $m d_i/(d e_i)=m$. In general $0\le\rho_v(C)\le m|C|$. If the full projection $W$ misses a dimension, the last term alone gives
+\begin{equation}\label{eq:onelost}
+ m|C|-\rho_v(C)\ge \frac{1}{d e_*}.
+\end{equation}
+
+\begin{proposition}\label{prop:block}
+For fixed $H,C,v$ the length of the image of $K$ in this block, with test exponent $q$ sufficiently large and length $l$, is
+\[
+ l\rho_v(C)+O_{H,C,v}(1+q).
+\]
+\end{proposition}
+\begin{proof}
+Choose $Q$ as in Lemma~\ref{lem:field}, increasing it so that multiplication by $X^Q$ is an operator from the translation algebra on this block. To see this, $(x,y)(L)$ is open in $\Zp^2$, so it contains $(P,0)$ for a power $P$ of $p$. Take a lift and raise its action to the power $Q/P\ge m$, then subtract the identity. The $u$ terms disappear and \eqref{eq:translates} gives $X^Q$.
+
+Before specialization take the span of all translates over $\Fp[[X^Q,T]]$. This is a submodule of a finite free module, in the basis $X_i^b u^h$ at site $i$ for $b<Q e_i$, $h<m$. It has a finite set of generating translates by Noetherianity. After \eqref{eq:getback}, for $q/e_*$ divisible by $Q$, the scalar ring has image precisely $\mathcal O=\Fp[[X^Q]]$. The specialized columns over $\mathcal O$ give the actual image at every finite precision. Indeed every translate is in their span, and conversely all the scalar multiples needed at that precision are available by the operator just constructed. The displayed basis remains a basis over $\mathcal O$.
+
+For projection to $S_j$ the generic rank is $r_j=(Q/d)R_v(S_j)$. Every larger minor vanishes identically. For positive rank, a fixed nonzero $r_j$-minor specializes to a nonzero series of order $O_{H,C,v}(1+q)$ in $X^Q$, by the lowest nonzero $T$-coefficient as in \eqref{eq:order}. In Smith form the sum of the orders of the nonzero invariant factors is at most this order. At rank zero the image vanishes. Thus the hypotheses of Lemma~\ref{lem:flag} hold with $D=O_{H,C,v}(1+q)$.
+
+At a site with $e_i=a_j$ the order of $X^Q$ in $X_i$ is $Qa_j$. Rounding the precision down to $n_j=\lfloor l/(Qa_j)\rfloor$ powers of $X^Q$ loses fewer than $mQa_j$ digits there. Substituting these $n_j$ and the ranks $r_j$ in Lemma~\ref{lem:flag} gives \eqref{eq:block} with the asserted error.
+\end{proof}
+
+\begin{theorem}[Direct powers]\label{th:direct}
+For the simultaneous filtration on $\GL^k$ every finitely generated closed subgroup $H$ has strong dimension
+\begin{equation}\label{eq:dim}
+ D(H)=\frac1{kA_*}\sum_v w_v \sum_C\rho_v(C),
+\end{equation}
+where $C$ runs over its active classes. If $H$ has at most $b$ generators and $s=b+5k^2$, then
+\begin{equation}\label{eq:gap}
+ D(H)=1\quad\text{or}\quad
+ 1-D(H)\ge\frac{4^{-s}}{k A_*(s+1)}\ge\frac{8^{-s}}{kA_*}.
+\end{equation}
+\end{theorem}
+\begin{proof}[Proof of convergence]
+Restrict first to $m_v\le M$ and to the two most recent stages. Inactive sites are negligible by Lemma~\ref{lem:inactive}. Lemma~\ref{lem:decouple} permits addition across blocks. The errors from Proposition~\ref{prop:block} sum to $o(V)$ by \eqref{eq:wide}. For each retained word the total of its test lengths is $w_v B_j+O(j)$. Including older observations and translations changes the resulting length by $o(B_j)$. The higher tests can change it by at most $kB_j\sum_{m_v>M}m_v w_v$. Divide by the ambient length in Lemma~\ref{lem:jointvolume} and let $M\to\infty$. This proves \eqref{eq:dim}, including at intermediate scales and after normal refinement.
+\end{proof}
+
+\subsection{How soon must a missing rank appear?}
+
+One might try to show that $s$ columns can span at most $s$ dimensions at height $m$. A single column $1$ already disproves this when a translation acts by $1+u$. The right space in which to count columns is the quotient by all the extra shifts, and a different shift can be needed at each site.
+
+\begin{lemma}\label{lem:short}
+If $W\ne V_C$ at a word $v$, this is already true at a prefix of height at most $\lfloor s/d\rfloor+1$.
+\end{lemma}
+\begin{proof}
+Let $J$ be the ideal generated by the operators $\beta_\eta-1$ for $x(\eta)=0$ in the commutative $E$-algebra they generate with the identity. Every generator raises the $u$-adic order and every element of $E$ preserves the $u$-adic filtration. Hence $J^m=0$. At each site set
+\[
+ h_i=\min\big(\{m\}\cup\{\nu_u((1+u)^{c_i(\eta)}-1):x(\eta)=0\}\big).
+\]
+Then
+\[
+ JV_C=\prod_{i\in C}u^{h_i}\KK^{(i)}[u]/(u^m).
+\]
+Indeed on a single site the operator attaining the minimum is a power of $u$ times a unit if $h_i<m$. Apply it to vectors supported at that site and sum. The original $s$ columns span $V_C/JV_C$ over $E$ exactly when $W=V_C$. One direction follows from the span formula in Lemma~\ref{lem:field}. In the other direction, $V_C=W+JV_C$ and $JW\subseteq W$ imply $V_C=W+J^mV_C=W$ by iteration.
+
+Put $h=\min(m,\lfloor s/d\rfloor+1)$ and truncate at $u^h$. If every $h_i\le h$, the quotient just used is unchanged by truncation. If some $h_i>h$, then $h<m$ and the entire truncated site survives in this quotient, contributing $dh e_i>s$ dimensions. In either case the shorter word is deficient.
+\end{proof}
+
+\begin{proof}[Proof of the gap in Theorem~\ref{th:direct}]
+An inactive site loses the full empty-word contribution of one. At an active site with $d_i>s$ the empty-word projection has $E$-dimension at most $s$, since $\beta_\eta=1$ there. In every flag projection containing this site the deficiency is at least $d_i-s$. Summing its coefficients in \eqref{eq:block} gives a loss of at least $1-s/d_i\ge1/(s+1)$.
+
+It remains to consider the case in which all sites are active and $d_i\le s$. If $D(H)<1$, a block is deficient by \eqref{eq:dim}. By Lemma~\ref{lem:short} some deficient word has length at most $s$, hence weight at least $4^{-s}$. Its loss in \eqref{eq:onelost} is at least $1/s$. Divide by $kA_*$ and use $s+1\le 2^s$.
+\end{proof}
+
+\section{Realizing all the strong dimensions}\label{sec:slot}
+
+We first control a single site. We allow only the two pure translations $(d,0,0)$ and $(0,p,0)$, with $d$ a positive power of $p$ divisible by $p$. There are no $u$ shifts and the field in Lemma~\ref{lem:field} is $\KK_d$. The powers $X^a$ for $1\le a\le d$ form a basis over this field in the $X$ direction. We use the representatives $1,\ldots,d$ so every lamp has a factor $X$.
+
+At one residue $a$, use columns $X^a(f,g)$ with $f,g\in\Fp[[U]]$. If the rank of their evaluations at $v$ is $r_v$ over $\KK_d$, call $\sum_v w_v r_v$ the mass at this residue. The total of the masses divided by $A_* d$ is the dimension. This follows directly from \eqref{eq:block} and \eqref{eq:dim}, since columns at different residues add independently.
+
+\subsection{A suffix test}
+
+At a fixed residue omit the factor $X^a$ from the notation. For $m\ge0$ take $e_1,Ue_1,\ldots,U^m e_1$ as the basic columns. Their rank at a word of length $n$ is $\min(n+1,m+1)$. Put $r=2^{-m}$. The mass missing at that residue is
+\begin{equation}\label{eq:base}
+ \sum_{n>m}(n-m)\frac32\,2^{-n}=3r.
+\end{equation}
+Now take an infinite binary sequence $b=(b_i)_{i\ge1}$ and add the single column
+\begin{equation}\label{eq:testcol}
+ e_2-\sum_{i\ge1} b_i U^{m+i}e_1.
+\end{equation}
+It adds one to the rank exactly when the word has length $m+j$ with $j\ge1$ and its last $j$ bits differ from $b_1,\ldots,b_j$. The first $m$ bits drop out because the basic columns already span those degrees. In particular we have not multiplied the entire test column by $U^m$. For example, when $m=2$ and the observed word is $1011$, the test reads the last two bits $11$. Multiplying $e_2-F_b(U)e_1$ by $U^2$ would read $10$ instead, losing the dependence on the bit that determines the weight.
+
+At length $m+j$ the $2^m$ matching words have total weight $2^m(1+b_j)4^{-m-j}$. Thus the mass gained is
+\begin{equation}\label{eq:gain}
+ r\left(\frac76-\sum_{j\ge1} b_j4^{-j}\right).
+\end{equation}
+For $m=0$ the same formula holds with the test column alone, because its constant coefficient after evaluation is zero. Three independent tests give every gain in
+\begin{equation}\label{eq:triple}
+ [5/2,7/2]\,r.
+\end{equation}
+In fact every digit $0,1,2,3$ is a sum of three bits. Choose the digits of a base-four expansion in $[0,1]$, using all threes at the right endpoint. Split each digit among the three sequences.
+
+\begin{proposition}\label{prop:slots}
+Every $0<x<1$ can be realized with the indicated pure translations and lamps. On $0<x<7/11$ one may take at most $140p+12$ lamps. For $7/11\le x<1$ one may fix any $p$-power $d\ge40$ and use at most $d(m+3)$ lamps, where
+\begin{equation}\label{eq:dyadic}
+ 2^{-m}\le A_*(1-x)\le 2^{1-m},\qquad m\ge0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For the first range let $d$ be the smallest power of $p$ strictly exceeding $\max(80,20/(11x))$. Thus $w=A_*dx\ge10$, $w\le7d/2$ and $w\le280p$. Four triples of test columns alone give any mass in $[10,14]$. At each of $j=\lfloor(w-10)/4\rfloor$ other residues use the two basic columns for $m=1$, of mass $4$ by \eqref{eq:base}. This fits since $j+12\le d$ and realizes exactly $w$. The other residues are empty. We have used $2j+12\le140p+12$ lamps.
+
+In the second range choose $m$ by \eqref{eq:dyadic} and again put $r=2^{-m}$. This time prescribe the \emph{deficit}. Use the basic columns for $m$ and one test at each of nine residues. Three triples give every total deficit in $[33/2,39/2]r$ by \eqref{eq:base} and \eqref{eq:triple}. At each of the other $d-9$ residues choose basic columns for either $m$ or $m+2$. Their respective deficits are $3r$ and $3r/4$. The intervals from successive choices overlap since the step $9r/4$ is smaller than the interval length $3r$. The union is
+\[
+ \left[\frac34 d+\frac{39}4,\ 3d-\frac{15}2\right]r
+ \supseteq [d,2d]r.
+\]
+It contains $A_*d(1-x)$ by construction. Each residue uses at most $m+3$ lamps.
+\end{proof}
+
+\subsection{Three generators in a metabelian group}
+
+Let $a,b,c$ be the three unit translations in $B$, written in $\GL$ with zero lamp parts. Use multiplication $(f,t)(g,s)=(f+t\cdot g,t+s)$, and write the ambient lamp group additively. Consider
+\[
+ \Gamma=\langle a,\ e_1 b,\ e_2 c\rangle\le\GL .
+\]
+It projects onto $B$, so needs three generators. Commutators with $a$ yield $Xe_1$ and $Xe_2$. Taking differences of translates and closing gives both copies of $X R_3$. This alone gives full dimension by Theorem~\ref{th:direct}, since $X$ is invertible over the generic field and $U$ supplies every layer.
+
+We can use all the lamps of Proposition~\ref{prop:slots} in $\Gamma$, but the second pure translation may be unavailable. Use $a^d$ and $(e_1 b)^p$ instead. The latter lift has lamp part $Y^{p-1}e_1$, by the geometric sum in characteristic $p$. By the proof of Lemma~\ref{lem:kernel} the only extra module generator is the commutator
+\[
+ X^d Y^{p-1}e_1 .
+\]
+This is a scalar multiple of the basic column at residue $d$ in our rank calculation. For the upper range this column is already available. For the lower range increase $20/(11x)$ in the choice of $d$ to $28/(11x)$. Then $w\ge14$, so $j\ge1$ and we can allocate a basic pair to that residue. The upper bound $w\le280p$ is unchanged. Thus the cost bounds hold with two additional generators. Zero is trivial and $\Gamma$ itself supplies one.
+
+Intersect the filtration with $\Gamma$ and remove repetitions after refinement. As the ambient ratio for $\Gamma$ tends to one, all dimensions of its subgroups are unchanged. The gap in \eqref{eq:gap} gives the logarithmic lower bound on the cost by taking logarithms. Proposition~\ref{prop:slots} supplies the upper bound and the boundedness away from one. This proves the metabelian assertion of Theorem~\ref{th:strong}.
+
+\section{Two generators}\label{sec:two}
+
+We now use the formula for direct powers. Choose the least power $k$ of $p$ greater than $62$, index the sites by $\bZ/k\bZ$, and let $\tau$ cyclically permute the $k$ factors of $\GL^k$. In $\GL^k$ take $g$ with the following entries and the identity elsewhere.
+\[
+\begin{array}{c|cccccc}
+ \text{site}&0&1&3&7&15&31\\ \hline
+ g&a&b&c&abc&e_1&e_2
+\end{array}
+\]
+Put
+\[
+ \Delta=\langle\tau,g\rangle\le\GL^k\rtimes\langle\tau\rangle,\qquad
+ \Delta_0=\Delta\cap\GL^k .
+\]
+This is a pro-$p$ group with a metabelian open subgroup of index $k$. We use the simultaneous cuts of $\GL^k$, invariant under the cycle. Their intersections with $\Delta$ are normal in $\Delta$.
+
+\begin{lemma}\label{lem:sparse}
+The following choices are possible inside $\Delta_0$.
+\begin{enumerate}
+\item At any site we have both copies of $XR_3$ supported on that site alone.
+\item Fix a site $i$ and a power $d$ of $p$ with $d\ge p$. There is a group of pure translations generated by at most $k$ elements whose projection at $i$ is generated by $a^d,b^p$, and whose projection at every other site contains $pB$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The six positions are $2^j-1$ for $0\le j\le5$. A positive difference $2^j-2^h$ determines $h$ by its $2$-adic valuation and then $j$ by subtraction. All nonzero ordered differences are distinct modulo $k$, since they lie in $[-31,31]$. Two different shifts of the marked positions thus meet in at most one site.
+
+Take two shifts of $g$ bringing $a$ and $e_1$ to the required site. Their commutator gives $Xe_1$ at that site alone. Do the same with $e_2$. Conjugating isolated lamps by shifts of $g$ provides each of the three translations there. This gives the first assertion.
+
+Every shift of $g^p$ is a pure translation, since the lamps at the last two marks have order $p$. At the distinguished site omit the two shifts bringing $c^p$ and $(abc)^p$ there, and raise the shift bringing $a^p$ there to the power $d/p$. Retain all other shifts. At another site at most one of its four translation shifts can have been modified or omitted. Indeed two common shifts would give a repeated ordered difference. Each three of the four vectors
+\[
+ (1,0,0),\quad (0,1,0),\quad(0,0,1),\quad(1,1,1)
+\]
+are an integral basis. Thus the other site receives at least $pB$ as claimed.
+\end{proof}
+
+\begin{proof}[Proof of the two-generator assertion]
+If a pure translation group projects to a group containing $pB$ at a site, adjoining the $p^2$ isolated lamps
+\begin{equation}\label{eq:fullsite}
+ X^a U^h e_1,\qquad 1\le a\le p,\quad 0\le h<p
+\end{equation}
+there gives full dimension at that site. In fact the projected operators include multiplication by $X^p,Y^p,U^p$. For these three translations alone the powers of $U$ supply all layers and the indicated $X$-powers give every residue in Lemma~\ref{lem:field}. These operations on an isolated lamp do not introduce lamps elsewhere.
+
+First use all shifts of $g^p$ and put \eqref{eq:fullsite} at every site. The resulting subgroup has full dimension in $\GL^k$, as the lamps supported at distinct sites contribute independently. It follows that $\Delta_0$ has full dimension. In particular the cut lengths in $\Delta$ have the same asymptotic $k A_* B_j$ as in $\GL^k$, the cycle contributing only a constant. The maximum increment divided by the previous length tends to zero. We can now refine the cuts by subgroups normal in $\Delta$ of index $p$ at each step, as in Section~\ref{sec:filter}. All the finite quotients are computable from $\tau,g$ by ordinary finite group operations.
+
+Let $H\le\Delta$ have at most $b$ generators and set $H_0=H\cap\Delta_0$. By the Schreier bound $H_0$ has at most $kb$ generators for $b\ge1$. For instance, take the dense abstract subgroup on the given generators and use coset representatives in it for the open subgroup. Its intersection with $H_0$ is dense in $H_0$. The image lengths of $H$ and $H_0$ differ by at most $\log_p k$. Theorem~\ref{th:direct} therefore gives strong dimension for $H$ and the gap \eqref{eq:gap} with $s=kb+5k^2$.
+
+For the reverse construction let $0\le x<1$. Write $kx=j+y$, where $0\le j<k$ is an integer and $0\le y<1$. We will use either one or two distinguished sites. In the latter case take sites $0$ and $16$. The translation shifts modified for a site $i$ affect translation entries only at sites of cyclic distance at most seven from $i$, since the four translation marks lie in $[0,7]$. The two neighborhoods are disjoint. The proof of Lemma~\ref{lem:sparse} therefore permits both modifications at once, leaving $pB$ in the projection at every undistinguished site.
+
+Fill $j$ undistinguished sites by \eqref{eq:fullsite}. If $j=k-1$, use one distinguished site with target $y$. If $j\le k-2$, use two distinguished sites, each with target $y/2$. At a positive target choose the translations and lamps from Proposition~\ref{prop:slots}, and at zero take $d=p$ and no lamp. Leave the remaining sites empty. The module kernel is the direct product of its single-site modules, since the translations are pure and the lamps at different sites have disjoint supports. The resulting dimension is $x$. No independence of translation projections is required.
+
+The purpose of the second distinguished site is quantitative. With just one, the local target could approach one as $x$ approached \emph{any} interior grid point $j/k$ from below. With two, both targets in this range are at most $1/2$, with a uniform cost bound. In the last interval $1-y=k(1-x)$. The cost outside the distinguished sites is at most $k+(k-1)p^2$. Hence Proposition~\ref{prop:slots} gives the claimed upper bounds, and \eqref{eq:gap} gives the logarithmic lower bound. Finally $\Delta$ itself realizes one. The packing assertion follows from the packing calculation in Section~\ref{sec:subgroups}.
+\end{proof}
+
+\subsection{Transfer along an epimorphism}
+
+\begin{proposition}\label{prop:pullback}
+Let $\phi:P\to D$ be a continuous epimorphism of countably based pro-$p$ groups. Given a normal filtration of successive index $p$ on the infinite group $D$, there is one on $P$ preserving the lower and upper index ratios of every closed subgroup under $\phi$. In particular the generator costs agree, including for strong dimensions.
+\end{proposition}
+\begin{proof}
+Write $D_n$ for the given filtration and $P_j$ for an auxiliary normal filtration of successive index $p$ on $P$. Use the cuts
+\[
+ E_n=\phi^{-1}(D_n)\cap P_{\lfloor\sqrt n\rfloor}.
+\]
+For every closed $H\le P$ the difference between the length at this cut and the length of $\phi(H)$ at $D_n$ lies between zero and $\lfloor\sqrt n\rfloor$. The denominator lies between $n$ and $n+\lfloor\sqrt n\rfloor$. The cuts separate points, and refinement preserves the limits since each increment is at most two. Conversely, lift any finite generating tuple of a closed subgroup of $D$ and take the closed subgroup it generates. Its image is exactly the desired subgroup by compactness.
+\end{proof}
+
+Apply Proposition~\ref{prop:pullback} to the free pro-$p$ group of rank two mapping onto $\Delta$. The auxiliary filtration can be obtained by enumerating finite $p$-groups with ordered generating pairs, taking the successive kernels jointly and refining. For both filtrations at once the joint image is the subgroup of the product generated by the two marked tuples. Thus the transferred filtration is computable. This finishes the proof of Theorem~\ref{th:strong}.
 
 \clearpage
+\section*{Verification}
+
+The accompanying Lean 4 files check parts of the argument for Theorem~\ref{th:strong}. They include the exterior-product and valuation tests, the degree argument for the coefficient field, the linear algebra of unequal truncations, the nilpotent quotient criterion and detection at bounded height, the series and interval calculations, and the cyclic support and two-site calculations. The power series embeddings, specialization, the passage from group actions to ranks and the realization of the subgroups are proved in the text. The Lean files do not formalize the full group-theoretic theorem. The finite calculations supplied with the paper are separate checks.
+
 \section*{Acknowledgment}
-Zirun Nie proposed seeking explicit solutions to published questions and asked for proofs that go beyond isolated examples. Astra, the OpenAI Codex assistant, identified Question~3, developed the evaluation filtration and the proof, derived the exact transition bound, wrote the manuscript and carried out the accompanying finite checks.
+
+Zirun Nie proposed seeking solutions to published problems and encouraged revisiting the remaining questions in earlier versions. Astra, an OpenAI Codex assistant, identified Question~3, developed the two filtrations, the direct-power rank formula and the two-generator construction, wrote the manuscript, and implemented and ran the formal and computational checks.
 
 \begin{thebibliography}{9}
-\bibitem{av} M. Abért and B. Virág, Dimension and randomness in groups acting on rooted trees, \emph{J. Amer. Math. Soc.} 18 (2005), 157--192.
+\bibitem{av} M. Abért and B. Virág, Dimension and randomness in groups acting on rooted trees, \emph{J. Amer. Math. Soc.} 18 (2005), 157--192, Theorem~2.
 \bibitem{bs} Y. Barnea and A. Shalev, Hausdorff dimension, pro-$p$ groups, and Kac--Moody algebras, \emph{Trans. Amer. Math. Soc.} 349 (1997), 5073--5091.
 \bibitem{dt} I. de las Heras and A. Thillaisundaram, The finitely generated Hausdorff spectra of a family of pro-$p$ groups, \href{https://arxiv.org/abs/2106.12972}{arXiv:2106.12972}, Theorem 1.1.
 \bibitem{fgu} J. Fariña-Asategui, O. Garaialde Ocaña and J. Uria-Albizuri, On finitely generated Hausdorff spectra of groups acting on rooted trees, \href{https://arxiv.org/abs/2504.11948}{arXiv:2504.11948}, Theorem B and Question 3, p.~4.
 \end{thebibliography}
 \end{document}
+

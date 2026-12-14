@@ -3,4 +3,9 @@ Truncated module rank checks: 81
 Transition length checks: 15444
 Integer maxima for r = 1,...,200: passed
 Small-dimension parameter checks: 7992
+Suffix-test ranks: 22995
+Cyclic support comparisons: 120299
+Rational slot placements: 8113
+Coupled truncation ranks: 144
+Simultaneous nilpotent cuts: 2520
 All finite checks passed.

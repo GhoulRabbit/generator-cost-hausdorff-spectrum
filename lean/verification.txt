@@ -1,0 +1,105 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+All local modules rebuilt in an empty object directory.
+Dependency and toolchain pins are in lakefile.toml and lean-toolchain.
+Compiler option: -DwarningAsError=true
+
+StrongCostAssemble.lean  SHA-256 2419f3982bd10bd33220deabeee38778169561fa7f5a75663592f3fd889dac49
+  StrongCost.split_unit [Classical.choice, Quot.sound, propext]
+  StrongCost.Sites.full [Classical.choice, Quot.sound, propext]
+  StrongCost.Sites.near [Classical.choice, Quot.sound, propext]
+  StrongCost.missing [Classical.choice, Quot.sound, propext]
+StrongCostCut.lean  SHA-256 feb218c02cb3c3bafc8e0a6fb8bd5db4e6d12d50426d09a9a37003b5f7d07fb0
+  StrongCost.short_hull [Classical.choice, Quot.sound, propext]
+  StrongCost.projected [Classical.choice, Quot.sound, propext]
+  StrongCost.detect_cut [Classical.choice, Quot.sound, propext]
+  StrongCost.cut_parameters [Quot.sound, propext]
+StrongCostCycle.lean  SHA-256 e4a18a931baa6848ea72883c31a0f52938af872a48379a32a00d011b8bb224ce
+  StrongCost.mark_range [propext]
+  StrongCost.positive_unique [propext]
+  StrongCost.overlap [Classical.choice, Quot.sound, propext]
+  StrongCost.single_hit [Classical.choice, Quot.sound, propext]
+  StrongCost.one_missing [Classical.choice, Quot.sound, propext]
+  StrongCost.all_directions [Classical.choice, Quot.sound, propext]
+StrongCostDigits.lean  SHA-256 91c14001963e88be3c8c51fb2dc75e18176f01899ce3e6de9c544fd930bb7854
+  StrongCost.bit_bounds [Classical.choice, Quot.sound, propext]
+  StrongCost.bit_sum [Classical.choice, Quot.sound, propext]
+  StrongCost.bit_limit [Classical.choice, Quot.sound, propext]
+  StrongCost.next_bounds [Classical.choice, Quot.sound, propext]
+  StrongCost.bounded [Classical.choice, Quot.sound, propext]
+  StrongCost.finite_code [Classical.choice, Quot.sound, propext]
+  StrongCost.exact_code [Classical.choice, Quot.sound, propext]
+StrongCostDirections.lean  SHA-256 2a86085b6bb9d0e37b4b4eec4fd3015577751bab199b0de5c04b42c1cc6d95f9
+  StrongCost.cross_terms [Quot.sound, propext]
+  StrongCost.same_terms [Quot.sound, propext]
+  StrongCost.pure_scalar [Classical.choice, Quot.sound, propext]
+  StrongCost.proportional [Classical.choice, Quot.sound, propext]
+  StrongCost.distinct_terms [Classical.choice, Quot.sound, propext]
+  StrongCost.isolate_pair [Quot.sound, propext]
+StrongCostField.lean  SHA-256 595e159fe9641f303b65e8f7826f4a1ac988035f44bd221ea767bb45407d1966
+  StrongCost.twist_power [Classical.choice, Quot.sound, propext]
+  StrongCost.bounded_powers [Quot.sound, propext]
+  StrongCost.bounded_basis [Classical.choice, Quot.sound, propext]
+  StrongCost.field_reduction [Classical.choice, Quot.sound, propext]
+StrongCostFlag.lean  SHA-256 eff371b3f95d66df999022c3886022b1c28a5b2979e5121175bbad71f0cd7a29
+  StrongCost.band_upper [Classical.choice, Quot.sound, propext]
+  StrongCost.band_lower [Classical.choice, Quot.sound, propext]
+  StrongCost.band_sandwich [Classical.choice, Quot.sound, propext]
+  StrongCost.smith_step [Classical.choice, Quot.sound, propext]
+StrongCostGap.lean  SHA-256 c3ee3b49eaa00a9c82b1b0a6e43fd514e784951645ce6a3c2106e6c53d109a33
+  StrongCost.first_gap [Classical.choice, Quot.sound, propext]
+  StrongCost.rank_gap [Classical.choice, Quot.sound, propext]
+  StrongCost.digit_floor [Classical.choice, Quot.sound, propext]
+  StrongCost.weighted_loss [Classical.choice, Quot.sound, propext]
+  StrongCost.gap_pos [Classical.choice, Quot.sound, propext]
+  StrongCost.bounded_spectrum [Classical.choice, Quot.sound, propext]
+StrongCostGrid.lean  SHA-256 65205c7ffe9896affe8bc4bcf4bb0e45dff1f17a9afe2b7af6c29a97050cba40
+  StrongCost.nearby_mark [propext]
+  StrongCost.disjoint_sites [Classical.choice, Quot.sound, propext]
+  StrongCost.interior [Classical.choice, Quot.sound, propext]
+  StrongCost.compact_cost [Classical.choice, Quot.sound, propext]
+StrongCostInterval.lean  SHA-256 427bb73ca92bdc62e61f3d2529b25ea5ade4c658b01e553ff17e6745374f661f
+  StrongCost.dyadic [Classical.choice, Quot.sound, propext]
+  StrongCost.near_control [Classical.choice, Quot.sound, propext]
+  StrongCost.large_power [Classical.choice, Quot.sound, propext]
+  StrongCost.uniform_far [Classical.choice, Quot.sound, propext]
+  StrongCost.all_slots [Classical.choice, Quot.sound, propext]
+StrongCostLimit.lean  SHA-256 bd26c3e650b6703ab1e8c18bc10f7b855f3ecfe76e8e2983dd49ce2a6da7cf8b
+  StrongCost.cutoff_limit [Classical.choice, Quot.sound, propext]
+  StrongCost.series_limit [Classical.choice, Quot.sound, propext]
+  StrongCost.density_limit [Classical.choice, Quot.sound, propext]
+  StrongCost.regular_refinement [Classical.choice, Quot.sound, propext]
+StrongCostMass.lean  SHA-256 d074afa5aad658a3c56f3b62519d27b94de267c6b5fbf81f8f94e0f324071630
+  StrongCost.scale_pos [Classical.choice, Quot.sound, propext]
+  StrongCost.scale_add [Classical.choice, Quot.sound, propext]
+  StrongCost.scale_pair [Classical.choice, Quot.sound, propext]
+  StrongCost.shift_level [Classical.choice, Quot.sound, propext]
+  StrongCost.scale_total [Classical.choice, Quot.sound, propext]
+  StrongCost.scale_first [Classical.choice, Quot.sound, propext]
+  StrongCost.level_total [Classical.choice, Quot.sound, propext]
+  StrongCost.total_mass [Classical.choice, Quot.sound, propext]
+  StrongCost.loss_exact [Classical.choice, Quot.sound, propext]
+  StrongCost.binary_shift [Classical.choice, Quot.sound, propext]
+  StrongCost.match_exact [Classical.choice, Quot.sound, propext]
+  StrongCost.gain_exact [Classical.choice, Quot.sound, propext]
+StrongCostNil.lean  SHA-256 2ae323d01c788b88003009ca9b2ccf0e446b3c4dba8e6b9201050770637861dd
+  StrongCost.step_mono [Classical.choice, Quot.sound, propext]
+  StrongCost.step_lift [Classical.choice, Quot.sound, propext]
+  StrongCost.close_layers [Classical.choice, Quot.sound, propext]
+  StrongCost.nil_test [Classical.choice, Quot.sound, propext]
+  StrongCost.orbit_test [Classical.choice, Quot.sound, propext]
+StrongCostOrders.lean  SHA-256 b70ad3540325c975c4cf3f80e1bf01765644b8652aa201ba95c66c824c7220b6
+  StrongCost.OrdLaw.shift [Classical.choice, Quot.sound, propext]
+  StrongCost.OrdLaw.combine [Classical.choice, Quot.sound, propext]
+  StrongCost.OrdLaw.four [Classical.choice, Quot.sound, propext]
+  StrongCost.OrdLaw.three [Classical.choice, Quot.sound, propext]
+StrongCostSlots.lean  SHA-256 2673b239bfa0a2cfe984c13a659315f305d1470d38996ab843a17ff105082645
+  StrongCost.triple_gain [Classical.choice, Quot.sound, propext]
+  StrongCost.mesh [Classical.choice, Quot.sound, propext]
+  StrongCost.near_slots [Classical.choice, Quot.sound, propext]
+  StrongCost.far_slots [Classical.choice, Quot.sound, propext]
+StrongCostTransfer.lean  SHA-256 4082ab5c1f2ac4aef5dc7a62d88bb92a83ca593b63a0154037520186ef2ddac6
+  StrongCost.ratio_bound [Classical.choice, Quot.sound, propext]
+  StrongCost.pulled_limit [Classical.choice, Quot.sound, propext]
+
+16 local modules passed.
+Exit status 0.

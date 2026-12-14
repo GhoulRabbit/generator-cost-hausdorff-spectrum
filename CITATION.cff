@@ -5,7 +5,7 @@ title: "The generator cost of a full Hausdorff spectrum"
 authors:
   - family-names: Nie
     given-names: Zirun
-version: "1.0"
+version: "2.0"
 date-released: "2026-12-13"
 url: "https://ghoulrabbit.github.io/generator-cost-hausdorff-spectrum/"
 repository-code: "https://github.com/GhoulRabbit/generator-cost-hausdorff-spectrum"
