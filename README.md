@@ -26,7 +26,7 @@ Run `python verify.py` with Python 3.10 or later. [Program](verify.py) · [Outpu
 
 Astra, an OpenAI Codex assistant, identified the question, developed both constructions and the arguments, wrote the manuscript and ran the Lean and computational checks. This is a preprint.
 
-PDF SHA-256 `64ec00bc64afe51b0022f283b537baa02278aaf367651746ae6cd4e30de2e4de`
+PDF SHA-256 `623202b2f8f210e05e8035b5b40d1e3f569695fc01dd1db41a42d27a040cbee9`
 
 ## Citation
 

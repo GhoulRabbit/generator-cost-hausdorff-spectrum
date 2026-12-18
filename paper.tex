@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -33,14 +29,21 @@
 \newcommand{\bQ}{\mathbb Q}
 \newcommand{\bZ}{\mathbb Z}
 \newcommand{\GL}{\mathcal G}
-\clubpenalty=10000
-\widowpenalty=10000
 \displaywidowpenalty=10000
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\tolerance=1800
+\setlength{\emergencystretch}{4em}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries The generator cost of a full Hausdorff spectrum\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-13 December 2026 \quad Version 2.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 2.0, 13 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 For every prime $p$ we construct a two-generated pro-$p$ group with a normal filtration of successive index $p$ in which every finitely generated closed subgroup has strong Hausdorff dimension. These dimensions fill $[0,1]$, yet every fixed generator bound leaves an open gap immediately below one. The cost of realizing $x<1$ grows as $\log(1/(1-x))$ near one. This answers Question~3 of Fariña-Asategui, Garaialde Ocaña and Uria-Albizuri even under convergence of all the relevant index ratios. The construction records finite jets with weights determined by binary words. A rank formula for coupled projections allows us to pass to two generators. We also give a metabelian example on three generators and, for a different filtration, an exact formula for the spectrum at each sufficiently large generator bound.
@@ -828,4 +831,3 @@ Zirun Nie proposed seeking solutions to published problems and encouraged revisi
 \bibitem{fgu} J. Fariña-Asategui, O. Garaialde Ocaña and J. Uria-Albizuri, On finitely generated Hausdorff spectra of groups acting on rooted trees, \href{https://arxiv.org/abs/2504.11948}{arXiv:2504.11948}, Theorem B and Question 3, p.~4.
 \end{thebibliography}
 \end{document}
-
